@@ -89,3 +89,8 @@
 @media(max-width:900px){
   .ranking-avatar{width:76% !important;height:76% !important;max-width:76%;max-height:76%}
 }
+
+/* NSword + Retired tier visual support */
+.kit-tab[data-kit="NSword"] img { object-fit:contain; }
+.tier-RHT1,.tier-RLT1,.tier-RHT2,.tier-RLT2,.tier-RHT3,.tier-RLT3,
+.tier-RHT4,.tier-RLT4,.tier-RHT5,.tier-RLT5 { opacity:.92; }

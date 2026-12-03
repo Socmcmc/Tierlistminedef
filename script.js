@@ -4,9 +4,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_JWq8KeqizQz_gba6O97qIw_rnT7NMtm";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const STORAGE_KEY = "ffa-tierlist-players-v9";
 const UPDATE_KEY = "ffa-tierlist-updated-v1";
-const TIERS = ["HT1", "LT1", "HT2", "LT2", "HT3", "LT3", "HT4", "LT4", "HT5", "LT5"];
-const KITS = ["Sword","Axe","Gapple","Npot","Mace","UHC","Dpot","Cart","Dsmp","SMP","Vanilla","OP"];
-const KIT_TIER_RE = /(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi;
+const BASE_TIERS = ["HT1", "LT1", "HT2", "LT2", "HT3", "LT3", "HT4", "LT4", "HT5", "LT5"];
+const TIERS = [...BASE_TIERS, ...BASE_TIERS.map(tier => `R${tier}`)];
+const KITS = ["Sword","NSword","Axe","Gapple","Npot","Mace","UHC","Dpot","Cart","Dsmp","SMP","Vanilla","OP"];
+const KIT_TIER_RE = /(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(R?(?:HT|LT)[1-5])/gi;
 function parseKitTiers(note){
   const result = [];
   const text = String(note || "");
@@ -70,7 +71,7 @@ function resetPlayerEditor(){
 }
 
 const TIER_POINTS = {HT1:10, LT1:9, HT2:8, LT2:7, HT3:6, LT3:5, HT4:4, LT4:3, HT5:2, LT5:1};
-function pointsForTier(tier){ return TIER_POINTS[tier] || 0; }
+function pointsForTier(tier){ return TIER_POINTS[String(tier || "").replace(/^R/, "")] || 0; }
 function combatRank(points){
   if(points < 20) return "Combat Rookie";
   if(points < 30) return "Combat Cadet";
@@ -82,7 +83,7 @@ function combatRank(points){
 }
 function totalPoints(player){
   // Add points for every tier mentioned in the player's combat note.
-  const tiers = (player.note || player.tier || "").match(/\b(?:HT|LT)[1-5]\b/g) || [];
+  const tiers = (player.note || player.tier || "").match(/\bR?(?:HT|LT)[1-5]\b/g) || [];
   return tiers.reduce((sum, tier) => sum + pointsForTier(tier), 0);
 }
 const OLD_TIER_MAP = {S:"HT1", A:"LT1", B:"HT2", C:"LT2", D:"HT3"};
@@ -208,7 +209,7 @@ function renderLeaderboard(){
   });
 }
 function getPlayerKitTier(player, kit){
-  const entries = (player.note || "").match(/(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+  const entries = (player.note || "").match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(R?(?:HT|LT)[1-5])/gi) || [];
   for (const entry of entries) {
     const bits = entry.split(":");
     if (bits[0].trim().toLowerCase() === kit.toLowerCase()) return bits[1].trim().toUpperCase();
@@ -246,13 +247,13 @@ function render(){
     if (selectedKit !== "all") total.classList.add("tier-badge");
     const region = document.createElement("span"); region.className = `region-badge region-${regionFor(p).toLowerCase()}`; region.textContent = regionFor(p);
     const modes = document.createElement("div"); modes.className = "mode-list";
-    const matches = (p.note || `${p.tier}`).match(/(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+    const matches = (p.note || `${p.tier}`).match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(R?(?:HT|LT)[1-5])/gi) || [];
     matches.forEach(entry => {
       const bits = entry.split(":"); const mode = bits[0].trim(); const tier = bits[1].trim().toUpperCase();
       if (selectedKit !== "all" && mode.toLowerCase() !== selectedKit.toLowerCase()) return;
       const item = document.createElement("div"); item.className = "mode-item";
-      const icon = document.createElement("span"); icon.className = `mode-icon mode-${mode.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = mode === "SMP" ? "SMP.png" : `${mode}.jpg`; iconImg.alt = mode; icon.append(iconImg);
-      const label = document.createElement("span"); label.className = `mode-tier tier-${tier}`; label.textContent = tier;
+      const icon = document.createElement("span"); icon.className = `mode-icon mode-${mode.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = (mode === "SMP" || mode === "NSword") ? `${mode}.png` : `${mode}.jpg`; iconImg.alt = mode; icon.append(iconImg);
+      const label = document.createElement("span"); label.className = `mode-tier tier-${tier.replace(/^R/, "")}`; label.textContent = tier;
       item.append(icon,label); item.title = `${mode}: ${tier}`; modes.append(item);
     });
     row.append(rank, portrait, info, total, region, modes); list.append(row);
@@ -267,7 +268,7 @@ function render(){
   if (isAdmin) renderManageList();
 }
 
-const KIT_ORDER = ["Npot", "Mace", "UHC", "Sword", "Axe", "Gapple", "Dpot", "Cart", "Dsmp", "SMP", "Vanilla", "OP"];
+const KIT_ORDER = ["Npot", "Mace", "UHC", "Sword", "NSword", "Axe", "Gapple", "Dpot", "Cart", "Dsmp", "SMP", "Vanilla", "OP"];
 const KIT_SYMBOLS = {Npot:"⛑", Mace:"🔨", UHC:"♥", Sword:"⚔", Axe:"🪓", Gapple:"🍎", Dpot:"⚗"};
 function openProfile(player){
   const sorted = players.filter(p => (p.group || "old") === (player.group || "old")).sort((a,b) => totalPoints(b)-totalPoints(a) || a.name.localeCompare(b.name));
@@ -283,9 +284,9 @@ function openProfile(player){
   KIT_ORDER.forEach(kit => {
     const tier = getPlayerKitTier(player, kit);
     const item = document.createElement("div"); item.className = "profile-kit";
-    const icon = document.createElement("span"); icon.className = `profile-kit-icon mode-${kit.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = kit === "SMP" ? "SMP.png" : `${kit}.jpg`; iconImg.alt = kit; icon.append(iconImg);
+    const icon = document.createElement("span"); icon.className = `profile-kit-icon mode-${kit.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = (kit === "SMP" || kit === "NSword") ? `${kit}.png` : `${kit}.jpg`; iconImg.alt = kit; icon.append(iconImg);
     const name = document.createElement("span"); name.className = "profile-kit-name"; name.textContent = kit;
-    const value = document.createElement("strong"); value.className = tier ? `tier-${tier}` : "profile-no-tier"; value.textContent = tier || "—";
+    const value = document.createElement("strong"); value.className = tier ? `tier-${tier.replace(/^R/, "")}` : "profile-no-tier"; value.textContent = tier || "—";
     item.append(icon, name, value); grid.append(item);
   });
   $("profileModal").classList.remove("hidden");
