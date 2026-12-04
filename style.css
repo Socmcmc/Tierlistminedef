@@ -90,7 +90,26 @@
   .ranking-avatar{width:76% !important;height:76% !important;max-width:76%;max-height:76%}
 }
 
-/* NSword + Retired tier visual support */
-.kit-tab[data-kit="NSword"] img { object-fit:contain; }
-.tier-RHT1,.tier-RLT1,.tier-RHT2,.tier-RLT2,.tier-RHT3,.tier-RLT3,
-.tier-RHT4,.tier-RLT4,.tier-RHT5,.tier-RLT5 { opacity:.92; }
+
+/* MineDef player profile: centered layout matching the requested reference */
+.profile-card{width:min(100%,700px);background:#080b14;border-color:#242b3b;border-radius:20px}
+.profile-head-centered{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px;padding:34px 24px 28px}
+.profile-head-centered .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #252d40;box-shadow:0 8px 28px #0008}
+.profile-identity-centered{display:flex;flex-direction:column;align-items:center;gap:8px}
+.profile-identity-centered h2{margin:0;font-size:clamp(23px,5vw,32px)}
+.profile-identity-centered p{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:7px 13px;border-radius:999px;background:#40162b;color:#ff9abd;border:1px solid #7a3154;font-size:14px;font-weight:800}
+.profile-region{display:block;margin-top:2px;color:#aeb6c9;font-size:14px;font-weight:800;letter-spacing:1px}
+.profile-position,.profile-tiers-section{padding:22px 24px;border-top:1px solid #20283a}
+.profile-section-label{display:block;margin:0 0 12px;color:#aeb6c9;font-size:13px;font-weight:900;letter-spacing:1.1px}
+.profile-position-row{display:flex;align-items:center;gap:22px;min-height:66px;padding:10px 16px;border-radius:12px;background:#111827}
+.profile-place{font:800 42px Orbitron,sans-serif;color:#f4f6fb;min-width:54px}
+.profile-overall{display:flex;align-items:center;gap:9px;color:#f3c64e;font-size:clamp(14px,3vw,20px);font-weight:900;flex-wrap:wrap}
+.profile-overall b{color:#e9edf7;letter-spacing:.5px}
+.profile-overall span{color:#aeb6c9;font-size:clamp(12px,2.5vw,16px);font-weight:700}
+.profile-overall span strong{color:#e9edf7}
+.profile-tiers-section{padding-bottom:28px}
+.profile-tiers-section .profile-kits{padding:10px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
+.profile-tiers-section .profile-kit-icon{width:48px;height:48px}
+.profile-tiers-section .profile-kit-name{font-size:12px}
+.profile-tiers-section .profile-kit strong{font-size:16px}
+@media(max-width:520px){.profile-head-centered{padding:28px 18px 22px}.profile-head-centered .profile-avatar{width:94px;height:94px}.profile-position,.profile-tiers-section{padding:18px 14px}.profile-position-row{gap:12px;padding:10px}.profile-place{font-size:36px;min-width:42px}.profile-tiers-section .profile-kits{gap:17px 5px}.profile-tiers-section .profile-kit-icon{width:36px;height:36px}.profile-tiers-section .profile-kit-name{font-size:10px}.profile-tiers-section .profile-kit strong{font-size:13px}}

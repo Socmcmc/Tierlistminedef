@@ -32,7 +32,6 @@
       <div class="kit-tabs" id="kitTabs" role="group" aria-label="Фильтр по игровому режиму">
         <button class="kit-tab active" data-kit="all" type="button">Общий рейтинг</button>
         <button class="kit-tab" data-kit="Sword" type="button"><img src="Sword.jpg" alt=""> Sword</button>
-        <button class="kit-tab" data-kit="NSword" type="button"><img src="NSword.png" alt=""> NSword</button>
         <button class="kit-tab" data-kit="Axe" type="button"><img src="Axe.jpg" alt=""> Axe</button>
         <button class="kit-tab" data-kit="Gapple" type="button"><img src="Gapple.jpg" alt=""> Gapple</button>
         <button class="kit-tab" data-kit="Npot" type="button"><img src="Npot.jpg" alt=""> Npot</button>
@@ -92,16 +91,25 @@
     <div class="modal-backdrop" data-profile-close="1"></div>
     <section class="profile-card" aria-label="Профиль игрока">
       <button class="modal-x" id="profileClose" aria-label="Закрыть профиль">×</button>
-      <div class="profile-head">
+      <div class="profile-head profile-head-centered">
         <img id="profileAvatar" class="profile-avatar" alt="Аватар игрока">
-        <div class="profile-identity"><h2 id="profileName"></h2><p id="profileRank"></p></div>
+        <div class="profile-identity profile-identity-centered">
+          <h2 id="profileName"></h2>
+          <p id="profileRank"></p>
+          <span id="profileRegion" class="profile-region">—</span>
+        </div>
       </div>
-      <div class="profile-stats">
-        <div><strong id="profilePlace">—</strong><span>МЕСТО</span></div>
-        <div><strong id="profilePoints">0</strong><span>ОЧКОВ</span></div>
-        <div><strong id="profileRegion">—</strong><span>РЕГИОН</span></div>
-      </div>
-      <div id="profileKits" class="profile-kits"></div>
+      <section class="profile-position" aria-label="Позиция в тир-листе">
+        <span class="profile-section-label">POSITION</span>
+        <div class="profile-position-row">
+          <strong id="profilePlace" class="profile-place">—</strong>
+          <div class="profile-overall">🏆 <b>OVERALL</b> <span>(<strong id="profilePoints">0</strong> Points)</span></div>
+        </div>
+      </section>
+      <section class="profile-tiers-section" aria-label="Тиры игрока">
+        <span class="profile-section-label">TIERS</span>
+        <div id="profileKits" class="profile-kits"></div>
+      </section>
     </section>
   </div>
 
