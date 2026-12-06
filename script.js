@@ -81,6 +81,9 @@ function combatRank(points){
   if(points < 100) return "Combat Master";
   return "Combat GrandMaster";
 }
+function combatRankClass(rank){
+  return "rank-" + rank.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-+$/g, "");
+}
 function totalPoints(player){
   // Add points for every tier mentioned in the player's combat note.
   const tiers = (player.note || player.tier || "").match(/\b(?:HT|LT)[1-5]\b/g) || [];
@@ -241,7 +244,9 @@ function render(){
     portrait.append(img);
     const info = document.createElement("div"); info.className = "ranking-info";
     const name = document.createElement("h3"); name.textContent = p.name;
-    const subtitle = document.createElement("p"); subtitle.className = "ranking-points"; subtitle.textContent = `✦ ${combatRank(totalPoints(p))} • ${totalPoints(p)} points`;
+    const subtitle = document.createElement("p"); const rankName = combatRank(totalPoints(p));
+    subtitle.className = `ranking-points ${combatRankClass(rankName)}`;
+    subtitle.textContent = `✦ ${rankName} • ${totalPoints(p)} points`;
     info.append(name, subtitle);
     const total = document.createElement("div"); total.className = "total-badge"; total.textContent = selectedKit === "all" ? `${totalPoints(p)} pts` : getPlayerKitTier(p, selectedKit);
     if (selectedKit !== "all") total.classList.add("tier-badge");
@@ -276,7 +281,9 @@ function openProfile(player){
   $("profileAvatar").src = avatarUrl(player);
   $("profileAvatar").onerror = () => { $("profileAvatar").onerror = null; $("profileAvatar").src = skinUrl(player.name); };
   $("profileName").textContent = player.name;
-  $("profileRank").textContent = `◆ ${combatRank(totalPoints(player))}`;
+  const profileRankName = combatRank(totalPoints(player));
+  $("profileRank").className = `profile-rank ${combatRankClass(profileRankName)}`;
+  $("profileRank").textContent = `◆ ${profileRankName}`;
   $("profilePlace").textContent = `${place}.`;
   $("profilePoints").textContent = totalPoints(player);
   $("profileRegion").textContent = regionFor(player);

@@ -115,3 +115,22 @@
 @media(max-width:520px){.profile-head-centered{padding:28px 18px 22px}.profile-head-centered .profile-avatar{width:94px;height:94px}.profile-position,.profile-tiers-section{padding:18px 14px}.profile-position-row{gap:12px;padding:10px}.profile-place{font-size:36px;min-width:42px}.profile-tiers-section .profile-kits{gap:17px 5px}.profile-tiers-section .profile-kit-icon{width:36px;height:36px}.profile-tiers-section .profile-kit-name{font-size:10px}.profile-tiers-section .profile-kit strong{font-size:13px}}
 
 .avatar-upload-label{display:block;margin-top:12px;padding:12px;border:1px dashed #59627b;border-radius:10px;background:#111827;color:#dce3f4;font-size:12px;font-weight:700}.avatar-upload-label input{display:block;width:100%;margin-top:8px;color:#aeb6c9;font-size:11px}.avatar-upload-label input::file-selector-button{border:1px solid #59627b;border-radius:7px;background:#252d42;color:#fff;padding:8px 11px;margin-right:9px;font-weight:700}
+
+
+/* MineDef rank colors: profile badge and rank under player names */
+.rank-grandmaster{color:#f5f5f5!important}
+.rank-master{color:#f4c542!important}
+.rank-legend{color:#65d8ff!important}
+.rank-ace{color:#c45b78!important}
+.rank-elite{color:#ff8a32!important}
+.rank-specialist{color:#c18bff!important}
+.rank-cadet{color:#a87545!important}
+.rank-rookie{color:#a1a1aa!important}
+.profile-identity-centered p.rank-grandmaster{background:#252932;border-color:#e5e7eb;color:#f5f5f5!important}
+.profile-identity-centered p.rank-master{background:#35290b;border-color:#b88b18;color:#f4c542!important}
+.profile-identity-centered p.rank-legend{background:#082b3a;border-color:#1687ad;color:#65d8ff!important}
+.profile-identity-centered p.rank-ace{background:#40162b;border-color:#7a3154;color:#ff9abd!important}
+.profile-identity-centered p.rank-elite{background:#3a200d;border-color:#b85b18;color:#ff8a32!important}
+.profile-identity-centered p.rank-specialist{background:#2a153d;border-color:#8b42bd;color:#c18bff!important}
+.profile-identity-centered p.rank-cadet{background:#302014;border-color:#81512b;color:#c18b61!important}
+.profile-identity-centered p.rank-rookie{background:#24262b;border-color:#666b75;color:#a1a1aa!important}
