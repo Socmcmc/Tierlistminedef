@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10121b">
   <title>FFA PvP Tier List</title>
-  <link rel="stylesheet" href="style.css?v=20261205-nsword">
+  <link rel="stylesheet" href="style.css?v=20261128-avatar-frame">
 <style>
 .kit-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
 .kit-tier-rows{display:grid;gap:8px;margin-bottom:14px}
@@ -92,16 +92,25 @@
     <div class="modal-backdrop" data-profile-close="1"></div>
     <section class="profile-card" aria-label="Профиль игрока">
       <button class="modal-x" id="profileClose" aria-label="Закрыть профиль">×</button>
-      <div class="profile-head">
+      <div class="profile-head profile-head-centered">
         <img id="profileAvatar" class="profile-avatar" alt="Аватар игрока">
-        <div class="profile-identity"><h2 id="profileName"></h2><p id="profileRank"></p></div>
+        <div class="profile-identity profile-identity-centered">
+          <h2 id="profileName"></h2>
+          <p id="profileRank"></p>
+          <span id="profileRegion" class="profile-region">—</span>
+        </div>
       </div>
-      <div class="profile-stats">
-        <div><strong id="profilePlace">—</strong><span>МЕСТО</span></div>
-        <div><strong id="profilePoints">0</strong><span>ОЧКОВ</span></div>
-        <div><strong id="profileRegion">—</strong><span>РЕГИОН</span></div>
-      </div>
-      <div id="profileKits" class="profile-kits"></div>
+      <section class="profile-position" aria-label="Позиция в тир-листе">
+        <span class="profile-section-label">POSITION</span>
+        <div class="profile-position-row">
+          <strong id="profilePlace" class="profile-place">—</strong>
+          <div class="profile-overall">🏆 <b>OVERALL</b> <span>(<strong id="profilePoints">0</strong> Points)</span></div>
+        </div>
+      </section>
+      <section class="profile-tiers-section" aria-label="Тиры игрока">
+        <span class="profile-section-label">TIERS</span>
+        <div id="profileKits" class="profile-kits"></div>
+      </section>
     </section>
   </div>
 
@@ -128,8 +137,9 @@
             <label>Регион<select id="playerRegion"><option value="">Без региона</option><option value="EU">🇪🇺 EU — Европа</option><option value="AS">🌏 AS — Азия</option><option value="AU">🌊 AU — Океания</option><option value="NA">🌎 NA — Северная Америка</option><option value="SA">🌎 SA — Южная Америка</option><option value="AF">🌍 AF — Африка</option><option value="ME">🌍 ME — Ближний Восток</option></select></label>
             <label>Аватар из списка<select id="playerAvatar"><option value="skin">Скин Minecraft</option></select></label>
           </div>
-          <div class="avatar-url-row"><label>Своя аватарка — ссылка (необязательно)<input id="playerAvatarUrl" type="url" placeholder="https://.../avatar.png"></label><div class="avatar-preview-wrap"><img id="avatarPreview" class="avatar-preview" alt="Предпросмотр аватара"><span>Предпросмотр</span></div></div>
-          <p class="settings-hint">В списке уже есть аватары игроков. Для новой картинки загрузите PNG/JPG в GitHub и вставьте прямую ссылку на изображение в поле выше.</p>
+          <div class="avatar-url-row"><label>Своя аватарка — ссылка (необязательно)<input id="playerAvatarUrl" type="text" placeholder="https://.../avatar.png"></label><div class="avatar-preview-wrap"><img id="avatarPreview" class="avatar-preview" alt="Предпросмотр аватара"><span>Предпросмотр</span></div></div>
+          <label class="avatar-upload-label">Загрузить с телефона или компьютера<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p class="settings-hint">Выбери PNG, JPG или WebP. Изображение автоматически уменьшится и сохранится вместе с данными игрока в Supabase.</p>
         </section>
         <div class="kit-editor-head"><strong>Киты и тиры</strong><button id="addKitRow" class="btn btn-ghost" type="button">＋ Добавить кит</button></div>
         <div id="kitTierRows" class="kit-tier-rows"></div>
@@ -143,6 +153,6 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=20261205-nsword"></script>
+  <script src="script.js?v=20261128-profile-editor"></script>
 </body>
 </html>
