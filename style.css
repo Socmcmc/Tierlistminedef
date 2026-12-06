@@ -115,3 +115,28 @@
 @media(max-width:520px){.profile-head-centered{padding:28px 18px 22px}.profile-head-centered .profile-avatar{width:94px;height:94px}.profile-position,.profile-tiers-section{padding:18px 14px}.profile-position-row{gap:12px;padding:10px}.profile-place{font-size:36px;min-width:42px}.profile-tiers-section .profile-kits{gap:17px 5px}.profile-tiers-section .profile-kit-icon{width:36px;height:36px}.profile-tiers-section .profile-kit-name{font-size:10px}.profile-tiers-section .profile-kit strong{font-size:13px}}
 
 .avatar-upload-label{display:block;margin-top:12px;padding:12px;border:1px dashed #59627b;border-radius:10px;background:#111827;color:#dce3f4;font-size:12px;font-weight:700}.avatar-upload-label input{display:block;width:100%;margin-top:8px;color:#aeb6c9;font-size:11px}.avatar-upload-label input::file-selector-button{border:1px solid #59627b;border-radius:7px;background:#252d42;color:#fff;padding:8px 11px;margin-right:9px;font-weight:700}
+
+
+/* MineDef: enlarged podium cards and uncropped full-body avatars */
+.ranking-row.row-1{min-height:218px;grid-template-columns:76px 150px minmax(190px,1fr) 100px auto;gap:16px;border-color:#b68c32;background:linear-gradient(100deg,#302414 0%,#111827 38%,#080c19 100%);box-shadow:0 8px 30px #d9a92818}
+.ranking-row.row-2{min-height:190px;grid-template-columns:76px 140px minmax(190px,1fr) 100px auto;gap:15px;border-color:#8793a5;background:linear-gradient(100deg,#202936 0%,#111827 40%,#080c19 100%)}
+.ranking-row.row-3{min-height:172px;grid-template-columns:76px 132px minmax(190px,1fr) 100px auto;gap:14px;border-color:#a86d42;background:linear-gradient(100deg,#302019 0%,#111827 40%,#080c19 100%)}
+.row-1 .portrait-panel,.row-2 .portrait-panel,.row-3 .portrait-panel{align-self:stretch;width:100%;height:auto;min-height:inherit;clip-path:none;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.row-1 .ranking-avatar,.row-2 .ranking-avatar,.row-3 .ranking-avatar{display:block;width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;object-fit:contain !important;object-position:center bottom;padding:5px;border:0;background:transparent;box-shadow:none;image-rendering:pixelated}
+/* Portrait uploads keep their natural tall proportions in every leaderboard row. */
+.portrait-panel{align-self:stretch;min-height:98px;height:auto}
+.ranking-avatar{width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;object-fit:contain !important;object-position:center bottom;padding:4px;border:0;background:transparent;box-shadow:none}
+.profile-head-centered .profile-avatar{width:auto;height:170px;max-width:42%;object-fit:contain;border-radius:12px;background:transparent;border:0;box-shadow:none}
+.avatar-preview{object-fit:contain!important;background:#080b15}
+@media(max-width:900px){
+ .ranking-row.row-1{grid-template-columns:48px 104px minmax(100px,1fr) 68px;min-height:190px;gap:8px}
+ .ranking-row.row-2{grid-template-columns:48px 96px minmax(100px,1fr) 68px;min-height:170px;gap:8px}
+ .ranking-row.row-3{grid-template-columns:48px 90px minmax(100px,1fr) 68px;min-height:155px;gap:8px}
+ .row-1 .portrait-panel,.row-2 .portrait-panel,.row-3 .portrait-panel{min-height:inherit}
+ .row-1 .ranking-avatar,.row-2 .ranking-avatar,.row-3 .ranking-avatar{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
+}
+@media(max-width:430px){
+ .ranking-row.row-1{grid-template-columns:40px 86px minmax(90px,1fr) 60px;min-height:178px;gap:6px}
+ .ranking-row.row-2{grid-template-columns:40px 80px minmax(90px,1fr) 60px;min-height:160px;gap:6px}
+ .ranking-row.row-3{grid-template-columns:40px 74px minmax(90px,1fr) 60px;min-height:146px;gap:6px}
+}

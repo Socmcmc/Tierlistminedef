@@ -317,14 +317,19 @@ function initAvatarPicker(){
   });
 }
 function compressAvatar(file){
+  // Preserve the original aspect ratio so full-body character renders are not cropped.
   return new Promise((resolve,reject)=>{
     const objectUrl=URL.createObjectURL(file); const img=new Image();
     img.onload=()=>{
-      const canvas=document.createElement("canvas"); canvas.width=256; canvas.height=256;
-      const ctx=canvas.getContext("2d"); const scale=Math.max(256/img.width,256/img.height);
-      const w=img.width*scale,h=img.height*scale;
-      ctx.drawImage(img,(256-w)/2,(256-h)/2,w,h);
-      URL.revokeObjectURL(objectUrl); resolve(canvas.toDataURL("image/webp",0.78));
+      const maxSide=384;
+      const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+      const width=Math.max(1,Math.round(img.width*scale));
+      const height=Math.max(1,Math.round(img.height*scale));
+      const canvas=document.createElement("canvas"); canvas.width=width; canvas.height=height;
+      const ctx=canvas.getContext("2d");
+      ctx.clearRect(0,0,width,height);
+      ctx.drawImage(img,0,0,width,height);
+      URL.revokeObjectURL(objectUrl); resolve(canvas.toDataURL("image/webp",0.82));
     };
     img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error("invalid image"));}; img.src=objectUrl;
   });
