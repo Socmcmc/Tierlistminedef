@@ -5,8 +5,8 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 const STORAGE_KEY = "ffa-tierlist-players-v9";
 const UPDATE_KEY = "ffa-tierlist-updated-v1";
 const TIERS = ["HT1", "LT1", "HT2", "LT2", "HT3", "LT3", "HT4", "LT4", "HT5", "LT5"];
-const KITS = ["Sword","NSword","Axe","Gapple","Npot","Mace","UHC","Dpot","Cart","Dsmp","SMP","Vanilla","OP"];
-const KIT_TIER_RE = /(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi;
+const KITS = ["Sword","Axe","Gapple","Npot","Mace","UHC","Dpot","Cart","Dsmp","SMP","Vanilla","OP"];
+const KIT_TIER_RE = /(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi;
 function parseKitTiers(note){
   const result = [];
   const text = String(note || "");
@@ -63,7 +63,6 @@ function resetPlayerEditor(){
   $("playerRegion").value="";
   $("playerAvatar").value="skin";
   $("playerAvatarUrl").value="";
-  if($("avatarFile")) $("avatarFile").value="";
   updateAvatarPreview();
   $("kitTierRows").innerHTML=""; addKitTierRow();
   delete $("savePlayer").dataset.editIndex;
@@ -209,7 +208,7 @@ function renderLeaderboard(){
   });
 }
 function getPlayerKitTier(player, kit){
-  const entries = (player.note || "").match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+  const entries = (player.note || "").match(/(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
   for (const entry of entries) {
     const bits = entry.split(":");
     if (bits[0].trim().toLowerCase() === kit.toLowerCase()) return bits[1].trim().toUpperCase();
@@ -233,7 +232,7 @@ function render(){
   document.querySelectorAll(".era-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.era === selectedEra));
   document.querySelectorAll(".kit-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.kit === selectedKit));
   visible.forEach((p, index) => {
-    const row = document.createElement("article"); row.className = `ranking-row row-${Math.min(index+1,3)}`;
+    const row = document.createElement("article"); row.className = `ranking-row ${index < 5 ? "row-" + (index+1) : "row-compact"}`;
     const rank = document.createElement("div"); rank.className = "ranking-number"; rank.textContent = `${index+1}.`;
     const portrait = document.createElement("div"); portrait.className = "portrait-panel";
     const img = document.createElement("img"); img.className = "ranking-avatar"; img.alt = `Скин ${p.name}`; img.src = avatarUrl(p);
@@ -247,12 +246,12 @@ function render(){
     if (selectedKit !== "all") total.classList.add("tier-badge");
     const region = document.createElement("span"); region.className = `region-badge region-${regionFor(p).toLowerCase()}`; region.textContent = regionFor(p);
     const modes = document.createElement("div"); modes.className = "mode-list";
-    const matches = (p.note || `${p.tier}`).match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+    const matches = (p.note || `${p.tier}`).match(/(Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
     matches.forEach(entry => {
       const bits = entry.split(":"); const mode = bits[0].trim(); const tier = bits[1].trim().toUpperCase();
       if (selectedKit !== "all" && mode.toLowerCase() !== selectedKit.toLowerCase()) return;
       const item = document.createElement("div"); item.className = "mode-item";
-      const icon = document.createElement("span"); icon.className = `mode-icon mode-${mode.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = mode === "SMP" ? "SMP.png" : (mode === "NSword" ? "NSword.png" : `${mode}.jpg`); iconImg.alt = mode; icon.append(iconImg);
+      const icon = document.createElement("span"); icon.className = `mode-icon mode-${mode.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = mode === "SMP" ? "SMP.png" : `${mode}.jpg`; iconImg.alt = mode; icon.append(iconImg);
       const label = document.createElement("span"); label.className = `mode-tier tier-${tier}`; label.textContent = tier;
       item.append(icon,label); item.title = `${mode}: ${tier}`; modes.append(item);
     });
@@ -268,7 +267,7 @@ function render(){
   if (isAdmin) renderManageList();
 }
 
-const KIT_ORDER = ["Npot", "Mace", "UHC", "Sword", "NSword", "Axe", "Gapple", "Dpot", "Cart", "Dsmp", "SMP", "Vanilla", "OP"];
+const KIT_ORDER = ["Npot", "Mace", "UHC", "Sword", "Axe", "Gapple", "Dpot", "Cart", "Dsmp", "SMP", "Vanilla", "OP"];
 const KIT_SYMBOLS = {Npot:"⛑", Mace:"🔨", UHC:"♥", Sword:"⚔", Axe:"🪓", Gapple:"🍎", Dpot:"⚗"};
 function openProfile(player){
   const sorted = players.filter(p => (p.group || "old") === (player.group || "old")).sort((a,b) => totalPoints(b)-totalPoints(a) || a.name.localeCompare(b.name));
@@ -277,14 +276,14 @@ function openProfile(player){
   $("profileAvatar").onerror = () => { $("profileAvatar").onerror = null; $("profileAvatar").src = skinUrl(player.name); };
   $("profileName").textContent = player.name;
   $("profileRank").textContent = `◆ ${combatRank(totalPoints(player))}`;
-  $("profilePlace").textContent = `${place}.`;
+  $("profilePlace").textContent = `#${place}`;
   $("profilePoints").textContent = totalPoints(player);
   $("profileRegion").textContent = regionFor(player);
   const grid = $("profileKits"); grid.innerHTML = "";
   KIT_ORDER.forEach(kit => {
     const tier = getPlayerKitTier(player, kit);
     const item = document.createElement("div"); item.className = "profile-kit";
-    const icon = document.createElement("span"); icon.className = `profile-kit-icon mode-${kit.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = kit === "SMP" ? "SMP.png" : (kit === "NSword" ? "NSword.png" : `${kit}.jpg`); iconImg.alt = kit; icon.append(iconImg);
+    const icon = document.createElement("span"); icon.className = `profile-kit-icon mode-${kit.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = kit === "SMP" ? "SMP.png" : `${kit}.jpg`; iconImg.alt = kit; icon.append(iconImg);
     const name = document.createElement("span"); name.className = "profile-kit-name"; name.textContent = kit;
     const value = document.createElement("strong"); value.className = tier ? `tier-${tier}` : "profile-no-tier"; value.textContent = tier || "—";
     item.append(icon, name, value); grid.append(item);
@@ -301,38 +300,8 @@ function initAvatarPicker(){
   const select=$("playerAvatar");
   AVATAR_FILES.forEach(file=>{const option=document.createElement("option");option.value=file;option.textContent=file.replace(/\.png$/i,"").replace(/_/g," ");select.append(option);});
   select.addEventListener("change",()=>{ $("playerAvatarUrl").value=""; updateAvatarPreview(); });
-  $("playerAvatarUrl").addEventListener("input",()=>{ $("avatarFile").value=""; updateAvatarPreview(); });
+  $("playerAvatarUrl").addEventListener("input",updateAvatarPreview);
   $("playerName").addEventListener("input",updateAvatarPreview);
-  $("avatarFile").addEventListener("change", async event=>{
-    const file=event.target.files && event.target.files[0];
-    if(!file) return;
-    if(!["image/png","image/jpeg","image/webp"].includes(file.type)){ alert("Выбери PNG, JPG или WebP."); event.target.value=""; return; }
-    if(file.size>8*1024*1024){ alert("Файл слишком большой. Максимум 8 МБ."); event.target.value=""; return; }
-    try{
-      const dataUrl=await compressAvatar(file);
-      $("playerAvatarUrl").value=dataUrl;
-      $("playerAvatar").value="skin";
-      updateAvatarPreview();
-    }catch(error){ alert("Не удалось обработать изображение. Попробуй другой файл."); event.target.value=""; }
-  });
-}
-function compressAvatar(file){
-  // Preserve the original aspect ratio so full-body character renders are not cropped.
-  return new Promise((resolve,reject)=>{
-    const objectUrl=URL.createObjectURL(file); const img=new Image();
-    img.onload=()=>{
-      const maxSide=384;
-      const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
-      const width=Math.max(1,Math.round(img.width*scale));
-      const height=Math.max(1,Math.round(img.height*scale));
-      const canvas=document.createElement("canvas"); canvas.width=width; canvas.height=height;
-      const ctx=canvas.getContext("2d");
-      ctx.clearRect(0,0,width,height);
-      ctx.drawImage(img,0,0,width,height);
-      URL.revokeObjectURL(objectUrl); resolve(canvas.toDataURL("image/webp",0.82));
-    };
-    img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error("invalid image"));}; img.src=objectUrl;
-  });
 }
 function updateAvatarPreview(){
   if(!$('avatarPreview')) return;
@@ -428,7 +397,7 @@ $("savePlayer").onclick = e => {
   const {note, entries} = kitNoteFromRows();
   if (!name || !/^[A-Za-z0-9_]{1,16}$/.test(name)) { alert("Введите ник из 1–16 латинских букв, цифр или подчёркиваний."); return; }
   if (!entries.length) { alert("Добавь хотя бы один кит и выбери ему тир."); return; }
-  if (customAvatar && !(/^https?:\/\//i.test(customAvatar) || /^data:image\/webp;base64,/i.test(customAvatar))) { alert("Вставь прямую ссылку или загрузи PNG/JPG/WebP через кнопку загрузки."); return; }
+  if (customAvatar && !/^https?:\/\//i.test(customAvatar)) { alert("Для своей аватарки вставь прямую ссылку, начинающуюся с http:// или https://"); return; }
   const editIndex = $("savePlayer").dataset.editIndex;
   const existing = players.findIndex((p,i) => p.name.toLowerCase() === name.toLowerCase() && p.group === group && String(i) !== editIndex);
   if (existing !== -1) { alert("Игрок с таким ником уже есть в этом разделе."); return; }
