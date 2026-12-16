@@ -19,7 +19,7 @@
 .social-links a b{color:#ff9a60}
 @media(max-width:600px){.kit-legend{padding:15px}.kit-legend-head{display:block}.kit-legend-head h2{font-size:18px}.kit-legend-head p{text-align:left;line-height:1.5;margin-top:7px}.kit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kit-card{padding:10px;gap:8px}.kit-symbol{width:34px;height:34px;flex-basis:34px;font-size:18px}.kit-card strong{font-size:12px}.kit-card small{font-size:9px}footer{align-items:flex-start}.social-links{width:100%}.social-links a{font-size:10px}}
 
-.rank-legend{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#080c19,#030611)}.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rank-card{display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#070b16;min-width:0}.rank-card strong{font-size:12px;overflow-wrap:anywhere}.rank-card span{font-size:11px;color:var(--muted)}.rank-rookie strong{color:#9ca3af}.rank-cadet strong{color:#60a5fa}.rank-fighter strong{color:#34d399}.rank-ace strong{color:#a78bfa}.rank-elite strong{color:#f59e0b}.rank-master strong{color:#fb7185}.rank-grandmaster strong{color:#f97316}.rank-legend strong{color:#fde047}.ranking-points{overflow-wrap:anywhere}.mode-mace{color:#f4c542}.mode-uhc{color:#72d9ce}@media(max-width:900px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-legend{padding:16px}}
+.rank-legend{margin-top:26px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#080c19,#030611)}.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rank-card{display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#070b16;min-width:0}.rank-card strong{font-size:12px;overflow-wrap:anywhere}.rank-card span{font-size:11px;color:var(--muted)}.rank-rookie strong{color:#9ca3af}.rank-cadet strong{color:#60a5fa}.rank-specialist strong{color:#34d399}.rank-elite strong{color:#f59e0b}.rank-ace strong{color:#a78bfa}.rank-master strong{color:#fb7185}.rank-grandmaster strong{color:#f97316}.ranking-points{overflow-wrap:anywhere}.mode-mace{color:#f4c542}.mode-uhc{color:#72d9ce}@media(max-width:900px){.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-legend{padding:16px}}
 
 /* Per-kit ranking tabs */
 .kit-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.kit-tab{border:1px solid var(--line);border-radius:10px;background:#0b1020;color:#aeb6c7;padding:10px 14px;font:800 11px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}.kit-tab:hover{border-color:#777f97;color:#fff}.kit-tab.active{background:linear-gradient(110deg,#31204d,#152a42);border-color:#8b5cf6;color:#fff;box-shadow:0 0 18px #8b5cf622}.kit-view-label{margin:0 0 12px;color:var(--muted);font-size:11px}.total-badge.tier-badge{background:#0c1a2b;color:#75c7ff;border:1px solid #254867}.mode-mace{color:#f4c542}.mode-uhc{color:#72d9ce}@media(max-width:600px){.kit-tabs{gap:6px}.kit-tab{padding:9px 10px;font-size:10px}}
@@ -58,3 +58,79 @@
 /* Region marker shown before the kit tier icons */
 .region-badge{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:28px;padding:0 9px;margin:0 8px;border-radius:9px;background:#20283a;border:1px solid #46516a;color:#dbeafe;font-size:12px;font-weight:800;letter-spacing:.5px;flex-shrink:0}
 .region-eu{color:#9cc7ff}.region-as{color:#c4b5fd}.region-au{color:#86efac}
+
+
+/* Old / Now player groups */
+.era-tabs{display:flex;gap:9px;margin:0 0 14px;flex-wrap:wrap}
+.era-tab{border:1px solid var(--line);border-radius:10px;background:#0b1020;color:#aeb6c7;padding:10px 22px;font:800 12px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.era-tab:hover{border-color:#777f97;color:#fff}
+.era-tab.active{background:linear-gradient(110deg,#31204d,#152a42);border-color:#8b5cf6;color:#fff;box-shadow:0 0 18px #8b5cf622}
+/* Admin player profile editor and searchable management cards */
+.player-settings{margin:14px 0 18px;padding:16px;border:1px solid #343b52;border-radius:15px;background:linear-gradient(135deg,#111626,#090d19)}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.settings-heading strong{display:block;font-size:14px;color:#f1f3fb}.settings-heading small{display:block;margin-top:4px;font-size:10px;line-height:1.5;color:#8993aa}
+.player-profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.avatar-url-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:12px}.avatar-preview-wrap{display:flex;align-items:center;gap:8px;color:#8f98ad;font-size:10px;white-space:nowrap}.avatar-preview{width:54px;height:54px;border:1px solid #4a526b;border-radius:12px;object-fit:cover;background:#080b15;image-rendering:pixelated}.settings-hint{margin:10px 0 0;color:#858ea5;font-size:10px!important;line-height:1.6!important}
+.manage-tools{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:9px;margin:18px 0 8px}.manage-tools input,.manage-tools select{width:100%;min-width:0;background:#121624;border:1px solid #353b4b;border-radius:11px;padding:12px;color:#fff;font:600 12px Manrope,sans-serif}.manage-count{font-size:10px;color:#8791a8;margin:0 2px 9px}.manage-list{display:grid;gap:9px;max-height:420px;overflow:auto;padding:2px 4px 4px 0;scrollbar-color:#353b52 transparent;scrollbar-width:thin}.manage-item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px;border:1px solid #2b3144;border-radius:13px;background:linear-gradient(110deg,#151a2a,#0b0f1c);min-width:0}.manage-avatar{width:46px;height:46px;border-radius:11px;object-fit:cover;image-rendering:pixelated;background:#080b15;border:1px solid #3b435a}.manage-player-info{min-width:0}.manage-player-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.manage-player-title strong{font-size:12px;overflow-wrap:anywhere;color:#eef1fa}.manage-group,.manage-region{font-size:9px;font-weight:800;padding:4px 7px;border-radius:6px;background:#262b3c;color:#bfc7db}.manage-group{color:#c9b5ff;background:#241b3a}.manage-region{color:#9cd6ff;background:#152b3a}.manage-player-detail{font-size:10px!important;color:#8f98ad!important;line-height:1.5!important;margin:5px 0 0!important;overflow-wrap:anywhere}.manage-controls{display:flex;gap:6px;flex-shrink:0}.manage-controls button{border:1px solid #414963;background:#22283a;color:#e1e6f3;border-radius:8px;padding:8px 10px;font:700 10px Manrope,sans-serif;cursor:pointer}.manage-controls button:first-child{background:#28203e;border-color:#4d3b79;color:#d8c6ff}.manage-controls button:last-child{background:#351b29;border-color:#5a2d40;color:#f5a6ba}.manage-empty{text-align:center;color:#8993aa;padding:20px;font-size:12px}.region-na{color:#a5d6ff}.region-sa{color:#a7f3d0}.region-af{color:#fcd34d}.region-me{color:#fdba74}
+@media(max-width:520px){.player-settings{padding:12px}.player-profile-fields{grid-template-columns:1fr}.avatar-url-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.avatar-preview{width:46px;height:46px}.avatar-preview-wrap{font-size:9px}.manage-tools{grid-template-columns:minmax(0,1fr) 100px}.manage-item{grid-template-columns:38px minmax(0,1fr);gap:9px;padding:9px}.manage-avatar{width:38px;height:38px}.manage-controls{grid-column:2;justify-content:flex-start}.manage-controls button{padding:8px 10px}.manage-player-title strong{font-size:11px}.manage-player-detail{font-size:9px!important}}
+
+
+/* MineDef: одинаковая серая рамка и отступ для всех аватарок в тир-листе */
+.ranking-avatar{
+  width:74% !important;
+  height:74% !important;
+  max-width:74%;
+  max-height:74%;
+  object-fit:contain !important;
+  padding:2px;
+  border:2px solid #a7b3c0;
+  background:#202a36;
+  box-shadow:0 3px 8px #0009;
+  box-sizing:border-box;
+}
+@media(max-width:900px){
+  .ranking-avatar{width:76% !important;height:76% !important;max-width:76%;max-height:76%}
+}
+
+
+/* MineDef player profile: centered layout matching the requested reference */
+.profile-card{width:min(100%,700px);background:#080b14;border-color:#242b3b;border-radius:20px}
+.profile-head-centered{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px;padding:34px 24px 28px}
+.profile-head-centered .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #252d40;box-shadow:0 8px 28px #0008}
+.profile-identity-centered{display:flex;flex-direction:column;align-items:center;gap:8px}
+.profile-identity-centered h2{margin:0;font-size:clamp(23px,5vw,32px)}
+.profile-identity-centered p{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:7px 13px;border-radius:999px;background:#40162b;color:#ff9abd;border:1px solid #7a3154;font-size:14px;font-weight:800}
+.profile-region{display:block;margin-top:2px;color:#aeb6c9;font-size:14px;font-weight:800;letter-spacing:1px}
+.profile-position,.profile-tiers-section{padding:22px 24px;border-top:1px solid #20283a}
+.profile-section-label{display:block;margin:0 0 12px;color:#aeb6c9;font-size:13px;font-weight:900;letter-spacing:1.1px}
+.profile-position-row{display:flex;align-items:center;gap:22px;min-height:66px;padding:10px 16px;border-radius:12px;background:#111827}
+.profile-place{font:800 42px Orbitron,sans-serif;color:#f4f6fb;min-width:54px}
+.profile-overall{display:flex;align-items:center;gap:9px;color:#f3c64e;font-size:clamp(14px,3vw,20px);font-weight:900;flex-wrap:wrap}
+.profile-overall b{color:#e9edf7;letter-spacing:.5px}
+.profile-overall span{color:#aeb6c9;font-size:clamp(12px,2.5vw,16px);font-weight:700}
+.profile-overall span strong{color:#e9edf7}
+.profile-tiers-section{padding-bottom:28px}
+.profile-tiers-section .profile-kits{padding:10px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
+.profile-tiers-section .profile-kit-icon{width:48px;height:48px}
+.profile-tiers-section .profile-kit-name{font-size:12px}
+.profile-tiers-section .profile-kit strong{font-size:16px}
+@media(max-width:520px){.profile-head-centered{padding:28px 18px 22px}.profile-head-centered .profile-avatar{width:94px;height:94px}.profile-position,.profile-tiers-section{padding:18px 14px}.profile-position-row{gap:12px;padding:10px}.profile-place{font-size:36px;min-width:42px}.profile-tiers-section .profile-kits{gap:17px 5px}.profile-tiers-section .profile-kit-icon{width:36px;height:36px}.profile-tiers-section .profile-kit-name{font-size:10px}.profile-tiers-section .profile-kit strong{font-size:13px}}
+
+.avatar-upload-label{display:block;margin-top:12px;padding:12px;border:1px dashed #59627b;border-radius:10px;background:#111827;color:#dce3f4;font-size:12px;font-weight:700}.avatar-upload-label input{display:block;width:100%;margin-top:8px;color:#aeb6c9;font-size:11px}.avatar-upload-label input::file-selector-button{border:1px solid #59627b;border-radius:7px;background:#252d42;color:#fff;padding:8px 11px;margin-right:9px;font-weight:700}
+
+
+/* MineDef rank colors: profile badge and rank under player names */
+.rank-grandmaster{color:#f5f5f5!important}
+.rank-master{color:#f4c542!important}
+.rank-legend{color:#65d8ff!important}
+.rank-ace{color:#c45b78!important}
+.rank-elite{color:#ff8a32!important}
+.rank-specialist{color:#c18bff!important}
+.rank-cadet{color:#a87545!important}
+.rank-rookie{color:#a1a1aa!important}
+.profile-identity-centered p.rank-grandmaster{background:#252932;border-color:#e5e7eb;color:#f5f5f5!important}
+.profile-identity-centered p.rank-master{background:#35290b;border-color:#b88b18;color:#f4c542!important}
+.profile-identity-centered p.rank-legend{background:#082b3a;border-color:#1687ad;color:#65d8ff!important}
+.profile-identity-centered p.rank-ace{background:#40162b;border-color:#7a3154;color:#ff9abd!important}
+.profile-identity-centered p.rank-elite{background:#3a200d;border-color:#b85b18;color:#ff8a32!important}
+.profile-identity-centered p.rank-specialist{background:#2a153d;border-color:#8b42bd;color:#c18bff!important}
+.profile-identity-centered p.rank-cadet{background:#302014;border-color:#81512b;color:#c18b61!important}
+.profile-identity-centered p.rank-rookie{background:#24262b;border-color:#666b75;color:#a1a1aa!important}
