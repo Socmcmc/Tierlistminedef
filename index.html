@@ -5,15 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10121b">
   <title>FFA PvP Tier List</title>
-  <link rel="stylesheet" href="style.css?v=20261128-avatar-frame">
-<style>
-.kit-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
-.kit-tier-rows{display:grid;gap:8px;margin-bottom:14px}
-.kit-tier-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
-.kit-tier-row select{width:100%;min-width:0}
-.kit-tier-row button{min-width:38px}
-@media(max-width:520px){.kit-tier-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.kit-editor-head{align-items:flex-start;flex-wrap:wrap}}
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="bg-glow glow-one"></div><div class="bg-glow glow-two"></div>
@@ -25,14 +17,9 @@
   <main>
     <section id="tiers" class="tier-section">
       <div class="section-head"><div><div class="eyebrow">MINEDEF • BEDROCK PVP</div><h1>Tier List</h1><p class="subtitle">Рейтинг игроков по сумме очков за каждый режим</p></div><div class="filters"><input id="search" type="search" placeholder="🔎 Найти игрока..." aria-label="Найти игрока"><select id="sort" aria-label="Сортировка"><option value="points">По очкам</option><option value="name">По нику</option></select></div></div>
-      <div class="era-tabs" role="group" aria-label="Раздел тир-листа">
-        <button class="era-tab" data-era="old" type="button">Old</button>
-        <button class="era-tab active" data-era="now" type="button">Now</button>
-      </div>
       <div class="kit-tabs" id="kitTabs" role="group" aria-label="Фильтр по игровому режиму">
         <button class="kit-tab active" data-kit="all" type="button">Общий рейтинг</button>
         <button class="kit-tab" data-kit="Sword" type="button"><img src="Sword.jpg" alt=""> Sword</button>
-        <button class="kit-tab" data-kit="NSword" type="button"><img src="NSword.png" alt=""> NSword</button>
         <button class="kit-tab" data-kit="Axe" type="button"><img src="Axe.jpg" alt=""> Axe</button>
         <button class="kit-tab" data-kit="Gapple" type="button"><img src="Gapple.jpg" alt=""> Gapple</button>
         <button class="kit-tab" data-kit="Npot" type="button"><img src="Npot.jpg" alt=""> Npot</button>
@@ -68,13 +55,14 @@
       <section class="rank-legend" aria-labelledby="rankLegendTitle">
         <div class="kit-legend-head"><div><span class="eyebrow">MINEDЕF COMBAT RANKS</span><h2 id="rankLegendTitle">Ранги по очкам</h2></div><p>Ранг каждого игрока рассчитывается автоматически по сумме очков.</p></div>
         <div class="rank-grid">
-          <div class="rank-card rank-rookie"><strong>Combat Rookie</strong><span>0–19 pts</span></div>
-          <div class="rank-card rank-cadet"><strong>Combat Cadet</strong><span>20–29 pts</span></div>
-          <div class="rank-card rank-specialist"><strong>Combat Specialist</strong><span>30–49 pts</span></div>
-          <div class="rank-card rank-elite"><strong>Combat Elite</strong><span>50–69 pts</span></div>
-          <div class="rank-card rank-ace"><strong>Combat Ace</strong><span>70–79 pts</span></div>
-          <div class="rank-card rank-master"><strong>Combat Master</strong><span>80–99 pts</span></div>
-          <div class="rank-card rank-grandmaster"><strong>Combat GrandMaster</strong><span>100+ pts</span></div>
+          <div class="rank-card rank-rookie"><strong>Combat Rookie</strong><span>0–4 pts</span></div>
+          <div class="rank-card rank-cadet"><strong>Combat Cadet</strong><span>5–9 pts</span></div>
+          <div class="rank-card rank-fighter"><strong>Combat Fighter</strong><span>10–14 pts</span></div>
+          <div class="rank-card rank-ace"><strong>Combat Ace</strong><span>15–19 pts</span></div>
+          <div class="rank-card rank-elite"><strong>Combat Elite</strong><span>20–29 pts</span></div>
+          <div class="rank-card rank-master"><strong>Combat Master</strong><span>30–45 pts</span></div>
+          <div class="rank-card rank-grandmaster"><strong>Combat GrandMaster</strong><span>46–60 pts</span></div>
+          <div class="rank-card rank-legend"><strong>Combat Legend</strong><span>61–100 pts</span></div>
         </div>
       </section>
       <p class="note">Очки суммируются автоматически: HT1 = 10 pts, LT1 = 9 pts, HT2 = 8 pts, LT2 = 7 pts, HT3 = 6 pts, LT3 = 5 pts, HT4 = 4 pts, LT4 = 3 pts, HT5 = 2 pts, LT5 = 1 pt.</p>
@@ -92,25 +80,16 @@
     <div class="modal-backdrop" data-profile-close="1"></div>
     <section class="profile-card" aria-label="Профиль игрока">
       <button class="modal-x" id="profileClose" aria-label="Закрыть профиль">×</button>
-      <div class="profile-head profile-head-centered">
+      <div class="profile-head">
         <img id="profileAvatar" class="profile-avatar" alt="Аватар игрока">
-        <div class="profile-identity profile-identity-centered">
-          <h2 id="profileName"></h2>
-          <p id="profileRank"></p>
-          <span id="profileRegion" class="profile-region">—</span>
-        </div>
+        <div class="profile-identity"><h2 id="profileName"></h2><p id="profileRank"></p></div>
       </div>
-      <section class="profile-position" aria-label="Позиция в тир-листе">
-        <span class="profile-section-label">POSITION</span>
-        <div class="profile-position-row">
-          <strong id="profilePlace" class="profile-place">—</strong>
-          <div class="profile-overall">🏆 <b>OVERALL</b> <span>(<strong id="profilePoints">0</strong> Points)</span></div>
-        </div>
-      </section>
-      <section class="profile-tiers-section" aria-label="Тиры игрока">
-        <span class="profile-section-label">TIERS</span>
-        <div id="profileKits" class="profile-kits"></div>
-      </section>
+      <div class="profile-stats">
+        <div><strong id="profilePlace">—</strong><span>МЕСТО</span></div>
+        <div><strong id="profilePoints">0</strong><span>ОЧКОВ</span></div>
+        <div><strong id="profileRegion">—</strong><span>РЕГИОН</span></div>
+      </div>
+      <div id="profileKits" class="profile-kits"></div>
     </section>
   </div>
 
@@ -119,40 +98,24 @@
     <div class="modal-card">
       <button class="modal-x" id="adminClose" aria-label="Закрыть">×</button>
       <div class="eyebrow">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</div><h2 id="adminTitle">Управление тир-листом</h2>
-      <p class="muted">Войдите через аккаунт администратора MineDef. Изменения сохраняются в общей базе Supabase.</p>
+      <p class="muted">В демо-версии изменения сохраняются только в этом браузере. Для публичного защищённого редактирования нужен серверный вход.</p>
       <form id="loginForm" class="form-stack">
-        <label>Email администратора <input id="adminEmail" type="email" autocomplete="username" placeholder="Email из Supabase" required></label>
-        <label>Пароль <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Введите пароль" required></label>
+        <label>Пароль администратора <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Введите пароль"></label>
         <button class="btn btn-primary" type="submit">Войти</button>
         <p id="loginError" class="error"></p>
       </form>
       <div id="editor" class="hidden">
         <div class="editor-grid">
           <label>Ник игрока<input id="playerName" maxlength="16" placeholder="Например, Steve" required></label>
-          <label>Раздел<select id="playerGroup"><option value="now">Now</option><option value="old">Old</option></select></label>
+          <label>Тир<select id="playerTier"><option>HT1</option><option>LT1</option><option>HT2</option><option>LT2</option><option>HT3</option><option>LT3</option><option>HT4</option><option>LT4</option><option>HT5</option><option>LT5</option></select></label>
         </div>
-        <section class="player-settings" aria-label="Регион и аватар игрока">
-          <div class="settings-heading"><div><strong>Профиль игрока</strong><small>Регион и изображение, которые увидят в карточке игрока</small></div></div>
-          <div class="player-profile-fields">
-            <label>Регион<select id="playerRegion"><option value="">Без региона</option><option value="EU">🇪🇺 EU — Европа</option><option value="AS">🌏 AS — Азия</option><option value="AU">🌊 AU — Океания</option><option value="NA">🌎 NA — Северная Америка</option><option value="SA">🌎 SA — Южная Америка</option><option value="AF">🌍 AF — Африка</option><option value="ME">🌍 ME — Ближний Восток</option></select></label>
-            <label>Аватар из списка<select id="playerAvatar"><option value="skin">Скин Minecraft</option></select></label>
-          </div>
-          <div class="avatar-url-row"><label>Своя аватарка — ссылка (необязательно)<input id="playerAvatarUrl" type="text" placeholder="https://.../avatar.png"></label><div class="avatar-preview-wrap"><img id="avatarPreview" class="avatar-preview" alt="Предпросмотр аватара"><span>Предпросмотр</span></div></div>
-          <label class="avatar-upload-label">Загрузить с телефона или компьютера<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <p class="settings-hint">Выбери PNG, JPG или WebP. Изображение автоматически уменьшится и сохранится вместе с данными игрока в Supabase.</p>
-        </section>
-        <div class="kit-editor-head"><strong>Киты и тиры</strong><button id="addKitRow" class="btn btn-ghost" type="button">＋ Добавить кит</button></div>
-        <div id="kitTierRows" class="kit-tier-rows"></div>
-        <label>Дополнительная заметка (необязательно)<input id="playerNote" maxlength="60" placeholder="Текст, не относящийся к китам"></label>
-        <div class="editor-actions"><button id="savePlayer" class="btn btn-primary" type="button">＋ Добавить игрока</button><button id="exportData" class="btn btn-ghost" type="button">Экспорт JSON</button><label class="btn btn-ghost import-btn">Импорт JSON<input id="importData" type="file" accept="application/json"></label></div>
-        <div class="manage-tools"><input id="manageSearch" type="search" placeholder="🔎 Найти игрока по нику..." aria-label="Поиск игрока в админке"><select id="manageSection" aria-label="Фильтр раздела"><option value="all">Все игроки</option><option value="now">Now</option><option value="old">Old</option></select></div>
-        <div id="manageCount" class="manage-count"></div>
+        <label>Заметка (необязательно)<input id="playerNote" maxlength="60" placeholder="Например, лучший в комбо"></label>
+        <div class="editor-actions"><button id="savePlayer" class="btn btn-primary">＋ Добавить игрока</button><button id="exportData" class="btn btn-ghost" type="button">Экспорт JSON</button><label class="btn btn-ghost import-btn">Импорт JSON<input id="importData" type="file" accept="application/json"></label></div>
         <div id="manageList" class="manage-list"></div>
         <button id="logout" class="btn btn-ghost full">Выйти из админки</button>
       </div>
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=20261128-profile-editor"></script>
+  <script src="script.js"></script>
 </body>
 </html>
