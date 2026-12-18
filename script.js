@@ -5,13 +5,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 const STORAGE_KEY = "ffa-tierlist-players-v9";
 const UPDATE_KEY = "ffa-tierlist-updated-v1";
 const TIERS = ["HT1", "LT1", "HT2", "LT2", "HT3", "LT3", "HT4", "LT4", "HT5", "LT5"];
+const KIT_TIER_OPTIONS = [...TIERS, "Retired"];
 const KITS = ["Sword","NSword","Axe","Gapple","Npot","Mace","UHC","Dpot","Cart","Dsmp","SMP","Vanilla","OP"];
-const KIT_TIER_RE = /(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi;
+const KIT_TIER_RE = /(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5]|Retired)/gi;
 function parseKitTiers(note){
   const result = [];
   const text = String(note || "");
   let match;
-  while ((match = KIT_TIER_RE.exec(text)) !== null) result.push({kit:match[1], tier:match[2].toUpperCase()});
+  while ((match = KIT_TIER_RE.exec(text)) !== null) result.push({kit:match[1], tier:match[2].toLowerCase() === "retired" ? "Retired" : match[2].toUpperCase()});
   KIT_TIER_RE.lastIndex = 0;
   return result;
 }
@@ -36,10 +37,10 @@ function addKitTierRow(kit="", tier="LT5"){
   KITS.forEach(name => { const option=document.createElement("option"); option.value=name; option.textContent=name; kitSelect.append(option); });
   const tierSelect = document.createElement("select"); tierSelect.className = "tier-choice"; tierSelect.setAttribute("aria-label","Тир");
   const tierPlaceholder=document.createElement("option"); tierPlaceholder.value=""; tierPlaceholder.textContent="Выбрать тир"; tierSelect.append(tierPlaceholder);
-  TIERS.forEach(name => { const option=document.createElement("option"); option.value=name; option.textContent=name; tierSelect.append(option); });
+  KIT_TIER_OPTIONS.forEach(name => { const option=document.createElement("option"); option.value=name; option.textContent=name; tierSelect.append(option); });
   const remove = document.createElement("button"); remove.type="button"; remove.className="btn btn-ghost"; remove.textContent="×"; remove.title="Убрать кит";
   remove.onclick=()=>row.remove();
-  kitSelect.value = KITS.includes(kit) ? kit : ""; tierSelect.value = TIERS.includes(tier) ? tier : "";
+  kitSelect.value = KITS.includes(kit) ? kit : ""; tierSelect.value = KIT_TIER_OPTIONS.includes(tier) ? tier : "";
   row.append(kitSelect,tierSelect,remove); container.append(row);
 }
 function fillKitTierEditor(player){
@@ -212,10 +213,10 @@ function renderLeaderboard(){
   });
 }
 function getPlayerKitTier(player, kit){
-  const entries = (player.note || "").match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+  const entries = (player.note || "").match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5]|Retired)/gi) || [];
   for (const entry of entries) {
     const bits = entry.split(":");
-    if (bits[0].trim().toLowerCase() === kit.toLowerCase()) return bits[1].trim().toUpperCase();
+    if (bits[0].trim().toLowerCase() === kit.toLowerCase()) return bits[1].trim().toLowerCase() === "retired" ? "Retired" : bits[1].trim().toUpperCase();
   }
   return null;
 }
@@ -252,13 +253,13 @@ function render(){
     if (selectedKit !== "all") total.classList.add("tier-badge");
     const region = document.createElement("span"); region.className = `region-badge region-${regionFor(p).toLowerCase()}`; region.textContent = regionFor(p);
     const modes = document.createElement("div"); modes.className = "mode-list";
-    const matches = (p.note || `${p.tier}`).match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5])/gi) || [];
+    const matches = (p.note || `${p.tier}`).match(/(NSword|Sword|Gapple|Npot|Axe|Mace|UHC|Dpot|Cart|Dsmp|SMP|Vanilla|OP)\s*:\s*(HT[1-5]|LT[1-5]|Retired)/gi) || [];
     matches.forEach(entry => {
-      const bits = entry.split(":"); const mode = bits[0].trim(); const tier = bits[1].trim().toUpperCase();
+      const bits = entry.split(":"); const mode = bits[0].trim(); const tier = bits[1].trim().toLowerCase() === "retired" ? "Retired" : bits[1].trim().toUpperCase();
       if (selectedKit !== "all" && mode.toLowerCase() !== selectedKit.toLowerCase()) return;
       const item = document.createElement("div"); item.className = "mode-item";
       const icon = document.createElement("span"); icon.className = `mode-icon mode-${mode.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = mode === "SMP" ? "SMP.png" : (mode === "NSword" ? "NSword.png" : `${mode}.jpg`); iconImg.alt = mode; icon.append(iconImg);
-      const label = document.createElement("span"); label.className = `mode-tier tier-${tier}`; label.textContent = tier;
+      const label = document.createElement("span"); label.className = `mode-tier tier-${tier === "Retired" ? "retired" : tier}`; label.textContent = tier;
       item.append(icon,label); item.title = `${mode}: ${tier}`; modes.append(item);
     });
     row.append(rank, portrait, info, total, region, modes); list.append(row);
@@ -293,7 +294,7 @@ function openProfile(player){
     const item = document.createElement("div"); item.className = "profile-kit";
     const icon = document.createElement("span"); icon.className = `profile-kit-icon mode-${kit.toLowerCase()}`; const iconImg = document.createElement("img"); iconImg.src = kit === "SMP" ? "SMP.png" : (kit === "NSword" ? "NSword.png" : `${kit}.jpg`); iconImg.alt = kit; icon.append(iconImg);
     const name = document.createElement("span"); name.className = "profile-kit-name"; name.textContent = kit;
-    const value = document.createElement("strong"); value.className = tier ? `tier-${tier}` : "profile-no-tier"; value.textContent = tier || "—";
+    const value = document.createElement("strong"); value.className = tier ? `tier-${tier === "Retired" ? "retired" : tier}` : "profile-no-tier"; value.textContent = tier || "—";
     item.append(icon, name, value); grid.append(item);
   });
   $("profileModal").classList.remove("hidden");
@@ -434,7 +435,7 @@ $("savePlayer").onclick = e => {
   const editIndex = $("savePlayer").dataset.editIndex;
   const existing = players.findIndex((p,i) => p.name.toLowerCase() === name.toLowerCase() && p.group === group && String(i) !== editIndex);
   if (existing !== -1) { alert("Игрок с таким ником уже есть в этом разделе."); return; }
-  const bestTier = entries.slice().sort((a,b)=>pointsForTier(b.tier)-pointsForTier(a.tier))[0].tier;
+  const bestTier = entries.filter(entry => entry.tier !== "Retired").slice().sort((a,b)=>pointsForTier(b.tier)-pointsForTier(a.tier))[0]?.tier || "LT5";
   if (editIndex !== undefined) {
     const oldPlayer = players[Number(editIndex)];
     players[Number(editIndex)] = {...oldPlayer, name, tier:bestTier, note, group, region, avatar};
